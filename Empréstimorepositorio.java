@@ -1,20 +1,17 @@
 package repository;
 
-import model.Cliente;
+import model.Emprestimo;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ClienteRepository {
-    private List<Cliente> clientes = new ArrayList<>();
+public class EmprestimoRepository {
+    private List<Emprestimo> emprestimos = new ArrayList<>();
 
-    public void adicionar(Cliente cliente) {
-        clientes.add(cliente);
+    public void adicionar(Emprestimo e) {
+        emprestimos.add(e);
     }
 
-    public Cliente buscarPorCpf(String cpf) {
-        return clientes.stream()
-                .filter(c -> c.getCpf().equals(cpf))
-                .findFirst()
-                .orElse(null);
+    public List<Emprestimo> listar() {
+        return emprestimos;
     }
 }
